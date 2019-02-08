@@ -98,3 +98,17 @@ resulting in:
 }
 ```
 For this, the default shell `sh` is used.
+
+#### Executable schema
+
+The full body of the request is as follows:
+
+```
+{
+	"Command": "(string) The command to execute",
+	"Args": "(string []) Array of arguments to pass to the above command",
+	"BaseDir": "(string) The directory from which the command should be invoked",
+	"Stdin": "(string) This string will be piped into the stdin of the command",
+	"Shell": "(bool) Whether to execute this command on shell"
+}
+```
