@@ -109,6 +109,7 @@ The full body of the request is as follows:
 	"Args": "(string []) Array of arguments to pass to the above command",
 	"BaseDir": "(string) The directory from which the command should be invoked",
 	"Stdin": "(string) This string will be piped into the stdin of the command",
-	"Shell": "(bool) Whether to execute this command on shell"
+	"Shell": "(bool) Whether to execute this command on shell",
+        "Env": "(json) String key-value pairs that are injected as environment variables"
 }
 ```
