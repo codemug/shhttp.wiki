@@ -136,3 +136,12 @@ The job history is maintained in a file based store which can clutter up and con
 shhttp -clean-interval 5
 ```
 The `-clean-interval` is an integer that specifies the hours after which the finished jobs are purged from the job history.
+
+
+#### Jobs Revival on Restart
+
+If the daemon is killed by someone, it is possible that there were certain jobs that were either queued or in progress. The daemon's init process can revive the jobs or it can just consider the interrupted jobs as failed jobs. This can be configured by the `-revive` flag. To make the daemon revive the jobs, set `-revive` to true. 
+
+```
+shhttp -revive true
+```
