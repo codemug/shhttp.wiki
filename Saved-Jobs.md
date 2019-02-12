@@ -128,3 +128,9 @@ Will return:
     "IgnoreErrors": false
 }
 ```
+
+### Delete a Saved Job (DELETE /v1/saved/{id})
+
+```
+DELETE http://localhost:2112/v1/saved/my-saved
+```
