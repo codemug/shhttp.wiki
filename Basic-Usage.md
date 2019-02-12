@@ -113,3 +113,32 @@ The full body of the request is as follows:
         "Env": "(json) String key-value pairs that are injected as environment variables"
 }
 ```
+
+### Job Schema
+
+The full body of Job is as follows:
+
+```
+{
+	Id : "(string) System generated identifier, overwritten if sent in the request",
+	"Executions": [
+		"Executable": {
+			"Command": "(string) The command to execute",
+			"Args": "(string []) Array of arguments to pass to the above command",
+			"BaseDir": "(string) The directory from which the command should be invoked",
+			"Stdin": "(string) This string will be piped into the stdin of the command",
+			"Shell": "(bool) Whether to execute this command on shell",
+	        "Env": "(json) String key-value pairs that are injected as environment variables"
+		},
+		"Stdout": "(string) Output of the executable, set by the system",
+		"Stderr": "(string) Error output of the executable, set by the system",
+		"ExitCode": "(int) Exit code returned by the executable, set by the system",
+		"Start": "(int) Unix epoch when the execution started",
+		"End": "(int) Unix epoch when the execution ended"
+	],
+	"Status": "(string) Can be any of (IN_PROGRESS, DONE, QUEUED, FAILED), set by the system",
+	"Created": "(int) Unix epoch when the job was created",
+	"LastModified": "(int) Unix epoch when the job was last modified",
+	"IgnoreErrors": "(bool) Set to true if an error in any execution should not stop the job"
+}
+```
